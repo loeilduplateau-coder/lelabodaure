@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eau Sûre - Le Labo d'Auré</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root { 
+      --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8; 
+      --primary: #0ea5e9; --accent: #f97316; --green: #10b981; --danger: #ef4444; 
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { 
+      background-color: var(--bg); color: var(--text); 
+      font-family: 'Nunito', system-ui, sans-serif; 
+      padding: 1rem; display: flex; justify-content: center; align-items: center; min-height: 100vh; 
+    }
+    .card { 
+      width: 100%; max-width: 460px; background-color: var(--card); 
+      border-radius: 24px; padding: 0; text-align: center; 
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.05);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    
+    /* --- BANNIÈRE SLIDER RÉDUITE (80px) --- */
+    .app-banner {
+      position: relative; width: 100%; height: 80px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+      overflow: hidden; flex-shrink: 0;
+    }
+    .banner-slide {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+      opacity: 0; transition: opacity 0.8s ease-in-out; padding: 0 1.2rem;
+    }
+    .banner-slide.active { opacity: 1; }
+    .banner-icon { font-size: 1.6rem; }
+    .banner-text { font-size: 0.85rem; font-weight: 800; color: #fff; text-align: left; line-height: 1.2; }
+
+    /* Contenu principal compact */
+    .main-content { padding: 1rem 1.5rem 1.5rem 1.5rem; display: flex; flex-direction: column; align-items: center; }
+    
+    h1 { font-size: 1.4rem; color: #fff; margin-bottom: 0.1rem; }
+    .subtitle { color: var(--primary); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.8rem; letter-spacing: 1px; }
+
+    /* --- ZONE DE SCAN RÉDUITE (140px) --- */
+    .scan-visual-zone {
+      position: relative; width: 140px; height: 140px;
+      margin: 0 auto 1rem auto; border-radius: 16px; overflow: hidden;
+      background: rgba(255, 255, 255, 0.05); border: 2px dashed var(--primary);
+      display: flex; justify-content: center; align-items: center;
+      animation: pulse-border 2s infinite;
+    }
+    @keyframes pulse-border {
+      0% { border-color: rgba(14, 165, 233, 0.2); }
+      50% { border-color: rgba(14, 165, 233, 0.9); }
+      100% { border-color: rgba(14, 165, 233, 0.2); }
+    }
+    .qr-simulation {
+      width: 90px; height: 90px;
+      background-image: url('https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=EauSure');
+      background-size: cover; opacity: 0.3; filter: blur(1px);
+    }
+    .scan-laser {
+      position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: var(--primary); box-shadow: 0 0 15px 2px var(--primary);
+      animation: scanMove 2s infinite ease-in-out; z-index: 5;
+    }
+    @keyframes scanMove { 0% { top: 0%; } 50% { top: 100%; } 100% { top: 0%; } }
+    .scan-hint {
+      position: absolute; bottom: 6px; font-size: 0.65rem; color: var(--primary);
+      font-weight: 700; text-transform: uppercase; z-index: 10;
+      background: rgba(15, 23, 42, 0.7); padding: 2px 6px; border-radius: 8px;
+    }
+
+    /* Bouton scan compact */
+    .btn-scan {
+      background-color: var(--primary); color: #0f172a; font-weight: 900;
+      padding: 0.8rem; border-radius: 12px; border: none; width: 100%;
+      font-size: 1rem; cursor: pointer; margin-bottom: 1rem;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+    }
+
+    /* Formulaire compact */
+    .form-group { margin-bottom: 0.7rem; text-align: left; width: 100%; }
+    label { display: block; font-size: 0.75rem; font-weight: 700; margin-bottom: 0.3rem; color: #cbd5e1; }
+    select { width: 100%; padding: 0.7rem; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 0.9rem; }
+    
+    /* Bouton analyser bien placé tout en bas */
+    .btn-analyze {
+      width: 100%; padding: 0.9rem; background: var(--green); color: white; 
+      border: none; border-radius: 12px; font-weight: 800; font-size: 1rem; 
+      cursor: pointer; margin-top: 0.3rem; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Résultat */
+    .result-box { margin-top: 1rem; padding: 1rem; border-radius: 12px; display: none; text-align: left; width: 100%; }
+    .result-box.safe { background: rgba(16, 185, 129, 0.1); border: 1px solid var(--green); }
+    .result-box.risk { background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); }
+    .result-box h3 { font-size: 1rem; margin-bottom: 0.4rem; color: #fff; }
+    .result-box p { font-size: 0.85rem; line-height: 1.4; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    
+    <!-- BANNIÈRE SLIDER -->
+    <div class="app-banner" id="appBanner">
+      <div class="banner-slide active">
+        <div class="banner-icon">💧</div>
+        <div class="banner-text">L'eau est vitale.<br>Assurez-vous qu'elle est sûre.</div>
+      </div>
+      <div class="banner-slide">
+        <div class="banner-icon">🦠</div>
+        <div class="banner-text">80% des maladies diarrhéiques<br>viennent d'une eau contaminée.</div>
+      </div>
+      <div class="banner-slide">
+        <div class="banner-icon">🔬</div>
+        <div class="banner-text">Le Labo d'Auré<br>La science au quartier.</div>
+      </div>
+    </div>
+
+    <!-- CONTENU -->
+    <div class="main-content">
+      <h1>💧 Eau Sûre</h1>
+      <div class="subtitle">Le Labo d'Auré</div>
+
+      <div class="scan-visual-zone" id="scan-visual">
+        <div class="qr-simulation"></div>
+        <div class="scan-laser"></div>
+        <div class="scan-hint">Scanner ici</div>
+      </div>
+
+      <button class="btn-scan" onclick="startScan()">📷 Lancer le scan caméra</button>
+
+      <div class="form-group">
+        <label>Ou choisissez la source :</label>
+        <select id="source">
+          <option value="robinet">Robinet / Forage</option>
+          <option value="puits">Puits</option>
+          <option value="riviere">Rivière / Marigot</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Aspect de l'eau :</label>
+        <select id="aspect">
+          <option value="claire">Claire et sans odeur</option>
+          <option value="trouble">Trouble / Dépôts</option>
+          <option value="odeur">Odeur suspecte</option>
+        </select>
+      </div>
+
+      <!-- BOUTON ANALYSER TOUT EN BAS -->
+      <button class="btn-analyze" onclick="verifierEau()">Analyser mon eau</button>
+
+      <div id="result" class="result-box">
+        <h3 id="result-title"></h3>
+        <p id="result-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.banner-slide');
+    let currentSlide = 0;
+    function nextSlide() {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }
+    setInterval(nextSlide, 3000);
+
+    function startScan() {
+      const visual = document.getElementById('scan-visual');
+      const hint = visual.querySelector('.scan-hint');
+      hint.innerText = "Analyse...";
+      setTimeout(() => {
+        hint.innerText = "Terminé !";
+        alert("Scan terminé ! (Simulation)");
+        hint.innerText = "Scanner ici";
+      }, 2500);
+    }
+
+    function verifierEau() {
+      const source = document.getElementById('source').value;
+      const aspect = document.getElementById('aspect').value;
+      let isSafe = true;
+      if (source === 'puits' || source === 'riviere' || aspect !== 'claire') isSafe = false;
+      afficherResultat(isSafe);
+    }
+
+    function afficherResultat(isSafe) {
+      const box = document.getElementById('result');
+      const title = document.getElementById('result-title');
+      const text = document.getElementById('result-text');
+      if (isSafe) {
+        box.className = 'result-box safe';
+        title.innerText = "✅ Eau probablement sûre";
+        text.innerText = "Votre eau semble potable. Si vous avez un doute, faites-la bouillir 5 minutes.";
+      } else {
+        box.className = 'result-box risk';
+        title.innerText = "⚠️ Risque détecté";
+        text.innerText = "Attention ! Votre eau présente un risque. Filtrez-la ou faites-la bouillir 10 min. Pour les rivières, ajoutez 2 gouttes de javel par litre.";
+      }
+      box.style.display = 'block';
+    }
+  </script>
+</body>
+</html>/
