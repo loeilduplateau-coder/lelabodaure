@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Démystifier - Le Labo d'Auré</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
+      --primary: #0ea5e9; --accent: #f97316;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--bg); color: var(--text); font-family: 'Nunito', sans-serif; padding: 1.5rem; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 600px; }
+
+    .back-link { color: var(--muted); text-decoration: none; font-size: 0.85rem; display: inline-block; margin-bottom: 1rem; font-weight: 700; padding: 0.4rem 0.8rem; background: rgba(255,255,255,0.05); border-radius: 8px; }
+    .back-link:hover { color: var(--primary); }
+
+    /* BANNIÈRE */
+    .lab-banner {
+      position: relative; width: 100%; height: 120px; border-radius: 16px; overflow: hidden;
+      margin-bottom: 1.5rem; display: flex; align-items: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%);
+    }
+    .lab-banner-text { position: relative; z-index: 2; text-align: left; padding-left: 1.5rem; }
+    .lab-banner-text h1 { font-size: 1.8rem; color: #fff; margin-bottom: 0.2rem; letter-spacing: 1px; }
+    .lab-banner-text p { font-size: 0.8rem; color: #e0f2fe; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+
+    /* INSTRUCTION */
+    .instruction-box {
+      background: rgba(14, 165, 233, 0.1); border: 1px dashed var(--primary);
+      border-radius: 12px; padding: 1rem; margin-bottom: 1rem; text-align: center;
+      animation: pulse-border 3s infinite;
+    }
+    @keyframes pulse-border {
+      0% { border-color: rgba(14, 165, 233, 0.2); }
+      50% { border-color: rgba(14, 165, 233, 0.8); }
+      100% { border-color: rgba(14, 165, 233, 0.2); }
+    }
+    .instruction-box p { font-size: 0.9rem; color: #e2e8f0; margin: 0; font-weight: 600; line-height: 1.4; }
+    .instruction-box strong { color: var(--accent); }
+
+    /* ONGLETS */
+    .tabs-wrapper { position: relative; margin-bottom: 1.5rem; }
+    .tabs { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.8rem; scrollbar-width: none; scroll-behavior: smooth; }
+    .tabs::-webkit-scrollbar { display: none; }
+    
+    .tab-btn {
+      background-color: rgba(255,255,255,0.05); color: var(--muted); 
+      border: 1px solid rgba(255,255,255,0.1); padding: 0.6rem 1.2rem;
+      border-radius: 20px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+      white-space: nowrap; transition: all 0.3s; font-family: 'Nunito', sans-serif;
+    }
+    .tab-btn.active { 
+      background-color: var(--primary); color: #0f172a; 
+      border-color: var(--primary); box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+    }
+
+    .scroll-indicator-track { position: absolute; bottom: 0; left: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+    .scroll-indicator-bar { height: 100%; background: var(--primary); border-radius: 4px; width: 30%; transition: transform 0.1s ease-out; }
+
+    /* APPAREILS */
+    .device-view { display: none; background-color: var(--card); border-radius: 24px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.3); margin-bottom: 1.5rem; position: relative; border: 1px solid rgba(255,255,255,0.05); }
+    .device-view.active { display: block; animation: fadeIn 0.5s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .device-view img { width: 100%; display: block; opacity: 0.9; }
+
+    /* HOTSPOTS */
+    .hotspot { position: absolute; width: 32px; height: 32px; background-color: var(--accent); border: 2px solid #fff; border-radius: 50%; cursor: pointer; display: flex; justify-content: center; align-items: center; color: white; font-weight: 900; font-size: 0.9rem; box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7); animation: pulse 2s infinite; transition: transform 0.2s; z-index: 10; }
+    .hotspot:hover { transform: scale(1.2); background-color: var(--primary); }
+    @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(249, 115, 22, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); } }
+
+    /* Positions (À ajuster selon les images) */
+    .ph-spot-1 { top: 50%; left: 40%; } /* L'écran du pH-mètre */
+    .ph-spot-2 { top: 70%; left: 20%; } /* La sonde */
+    .micro-spot-1 { top: 30%; left: 50%; } /* L'oculaire */
+    .micro-spot-2 { top: 60%; left: 50%; } /* L'objectif */
+    .multi-spot-1 { top: 30%; left: 50%; } /* L'écran */
+    .multi-spot-2 { top: 70%; left: 30%; } /* Les câbles */
+    .balance-spot-1 { top: 50%; left: 50%; } /* Le plateau */
+    .balance-spot-2 { top: 70%; left: 40%; } /* L'écran */
+
+    /* EXPLICATIONS */
+    .explanation-box { background-color: rgba(14, 165, 233, 0.1); border: 1px solid var(--primary); border-radius: 16px; padding: 1.5rem; margin-bottom: 1rem; display: none; animation: fadeIn 0.3s; }
+    .explanation-box h3 { color: var(--primary); font-size: 1.1rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+    .explanation-box p { font-size: 0.95rem; color: #cbd5e1; line-height: 1.5; }
+    .expert-note { font-size: 0.85rem; color: #94a3b8; font-style: italic; margin-top: 1rem; border-top: 1px dashed rgba(255,255,255,0.2); padding-top: 0.8rem; background: rgba(0,0,0,0.2); padding: 0.8rem; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a href="index.html" class="back-link">← Retour</a>
+    
+    <div class="lab-banner">
+      <div class="lab-banner-text">
+        <h1>🔬 Démystifier</h1>
+        <p>Les outils du labo expliqués</p>
+      </div>
+    </div>
+
+    <div class="instruction-box">
+      <p>💡 <strong>Faites glisser les onglets</strong> et <strong>cliquez sur les points</strong> pour découvrir la technologie derrière chaque outil !</p>
+    </div>
+
+    <!-- ONGLETS -->
+    <div class="tabs-wrapper">
+      <div class="tabs" id="tabsContainer">
+        <button class="tab-btn active" onclick="openDevice('phmetre', this)">🧪 pH-mètre</button>
+        <button class="tab-btn" onclick="openDevice('microscope', this)">🔬 Microscope</button>
+        <button class="tab-btn" onclick="openDevice('multimetre', this)">⚡ Multimètre</button>
+        <button class="tab-btn" onclick="openDevice('balance', this)">⚖️ Balance</button>
+      </div>
+      <div class="scroll-indicator-track">
+        <div class="scroll-indicator-bar" id="scrollBar"></div>
+      </div>
+    </div>
+
+    <!-- APPAREILS -->
+    <div id="phmetre" class="device-view active">
+      <img src="https://images.unsplash.com/photo-1532187643603-ba119ca4109e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="pH-mètre">
+      <div class="hotspot ph-spot-1" onclick="showInfo('ph-ecran')">1</div>
+      <div class="hotspot ph-spot-2" onclick="showInfo('ph-sonde')">2</div>
+    </div>
+
+    <div id="microscope" class="device-view">
+      <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Microscope">
+      <div class="hotspot micro-spot-1" onclick="showInfo('micro-oculaire')">1</div>
+      <div class="hotspot micro-spot-2" onclick="showInfo('micro-objectif')">2</div>
+    </div>
+
+    <div id="multimetre" class="device-view">
+      <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Multimètre">
+      <div class="hotspot multi-spot-1" onclick="showInfo('multi-ecran')">1</div>
+      <div class="hotspot multi-spot-2" onclick="showInfo('multi-cables')">2</div>
+    </div>
+
+    <div id="balance" class="device-view">
+      <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Balance">
+      <div class="hotspot balance-spot-1" onclick="showInfo('balance-plateau')">1</div>
+      <div class="hotspot balance-spot-2" onclick="showInfo('balance-ecran')">2</div>
+    </div>
+
+    <!-- EXPLICATIONS -->
+    <div id="info-container">
+      <div id="ph-ecran" class="explanation-box">
+        <h3>1. L'Écran</h3>
+        <p>Convertit le signal électrique de la sonde en une valeur de pH (acidité ou basicité). Un pH de 7 est neutre, en dessous c'est acide, au-dessus c'est basique.</p>
+        <div class="expert-note">💡 <strong>L'avis d'Auré :</strong> "Un pH-mètre mal calibré donne des résultats faux. Il faut toujours l'étalonner avant utilisation."</div>
+      </div>
+      <div id="ph-sonde" class="explanation-box">
+        <h3>2. La Sonde</h3>
+        <p>Contient une électrode de verre qui réagit aux ions H+ présents dans l'eau. C'est cette réaction chimique qui crée un courant électrique mesurable.</p>
+        <div class="expert-note">💡 <strong>L'avis d'Auré :</strong> "La sonde est fragile. Ne la laissez jamais sécher à l'air libre."</div>
+      </div>
+
+      <div id="micro-oculaire" class="explanation-box">
+        <h3>1. L'Oculaire</h3>
+        <p>C'est la lentille que l'on colle à l'œil. Elle grossit l'image formée par l'objectif (souvent x10).</p>
+        <div class="expert-note">💡 <strong>L'avis d'Auré :</strong> "C'est un système de lentilles optiques de précision, comme dans un appareil photo."</div>
+      </div>
+      <div id="micro-objectif" class="explanation-box">
+        <h3>2. L'Objectif</h3>
+        <p>Se place près de la lame. Il existe plusieurs objectifs (x4, x10, x40) pour différents grossissements.</p>
+        <div class="expert-note">💡 <strong>L'avis d'Auré :</strong> "La mécanique de précision du revolver permet de tourner l'objectif sans toucher à l'échantillon."</div>
+      </div>
+
+      <div id="multi-ecran" class="explanation-box">
+        <h3>1. L'Écran</h3>
+        <p>Affiche la tension (volts), le courant (ampères) ou la résistance (ohms) selon le mode choisi.</p>
+        <div class="expert-note">💡 <strong>L'avis d'Auré :</strong> "C'est l'outil indispensable pour vérifier un circuit électronique."</div>
+      </div>
+      <div id="multi-cables" class="explanation-box">
+        <h3>2. Les Câbles (Pointes de touche)</h3>
+        <p>Deux câbles (rouge pour le positif, noir pour le négatif) permettent de mesurer un composant.</p>
+        <div class="expert-note">💡 <strong>L'avis d'Auré :</strong> "Toujours vérifier que les câbles sont bien branchés avant de mesurer."</div>
+      </div>
+
+      <div id="balance-plateau" class="explanation-box">
+        <h3>1. Le Plateau</h3>
+        <p>C'est la surface sur laquelle on place l'échantillon à peser. Il transmet le poids à un capteur interne.</p>
+        <div class="expert-note">💡 <strong>L'avis d'Auré :</strong> "Il faut toujours faire la tare (remettre à zéro) avant de peser."</div>
+      </div>
+      <div id="balance-ecran" class="explanation-box">
+        <h3>2. L'Écran</h3>
+        <p>Affiche le poids en grammes ou milligrammes. Plus la précision est élevée, plus l'appareil est cher.</p>
+        <div class="expert-note">💡 <strong>L'avis d'Auré :</strong> "Une balance de laboratoire est très sensible aux courants d'air."</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function openDevice(deviceId, btn) {
+      const views = document.querySelectorAll('.device-view');
+      views.forEach(view => view.classList.remove('active'));
+      document.getElementById(deviceId).classList.add('active');
+      const btns = document.querySelectorAll('.tab-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      hideAllInfos();
+      scrollToActiveTab(btn);
+    }
+
+    function hideAllInfos() {
+      const boxes = document.querySelectorAll('.explanation-box');
+      boxes.forEach(box => box.style.display = 'none');
+    }
+
+    function showInfo(id) {
+      hideAllInfos();
+      const target = document.getElementById(id);
+      if (target) {
+        target.style.display = 'block';
+        target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function scrollToActiveTab(btn) {
+      const tabsContainer = document.getElementById('tabsContainer');
+      const scrollLeft = btn.offsetLeft - (tabsContainer.clientWidth / 2) + (btn.offsetWidth / 2);
+      tabsContainer.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+    }
+
+    const tabsContainer = document.getElementById('tabsContainer');
+    const scrollBar = document.getElementById('scrollBar');
+    tabsContainer.addEventListener('scroll', () => {
+      const scrollPercentage = tabsContainer.scrollLeft / (tabsContainer.scrollWidth - tabsContainer.clientWidth);
+      const maxTranslate = 100 - (scrollBar.offsetWidth / tabsContainer.clientWidth) * 100;
+      scrollBar.style.transform = `translateX(${scrollPercentage * maxTranslate}%)`;
+    });
+  </script>
+</body>
+</html>
