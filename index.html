@@ -6,10 +6,13 @@
   <title>Auré — Le Labo d'Auré</title>
   <meta name="description" content="Étudiante en physique-chimie. Je décrypte la science derrière le quotidien en Côte d'Ivoire." />
   
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0ea5e9" />
+
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Auré | Le Labo d'Auré" />
   <meta property="og:description" content="La science au quartier : comprendre la physique-chimie du quotidien en Côte d'Ivoire." />
-  <meta property="og:image" content="https://loeilduplateau-coder.github.io/lelabodaure/assets/avatare.jpg" />
+  <meta property="og:image" content="https://loeilduplateau-coder.github.io/lelabodaure/assets/javel4.jpg" />
 
   <style>
     :root { 
@@ -37,7 +40,7 @@
       .card { min-height: auto; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
     }
 
-    /* SLIDER */
+    /* --- SLIDER CORRIGÉ --- */
     .slider-container {
       position: relative; width: calc(100% + 2.4rem); margin-left: -1.2rem;
       height: 160px; overflow: hidden; border-radius: 0 0 24px 24px;
@@ -46,14 +49,17 @@
     .slide {
       position: absolute; top: 0; left: 0; width: 100%; height: 100%;
       opacity: 0; transition: opacity 0.8s ease-in-out;
-      display: flex; align-items: center; justify-content: center;
+      /* CORRECTION : texte placé en haut pour ne plus être caché par la photo */
+      display: flex; align-items: flex-start; justify-content: center;
+      padding-top: 18px;
     }
     .slide.active { opacity: 1; z-index: 2; }
     .slide img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-    .slide::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.5); z-index: 1; }
+    .slide::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.55); z-index: 1; }
     .slide-text {
-      position: relative; z-index: 2; color: #fff; font-weight: 900; font-size: 1.3rem;
+      position: relative; z-index: 2; color: #fff; font-weight: 900; font-size: 1.2rem;
       text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+      background: rgba(15, 23, 42, 0.6); padding: 4px 12px; border-radius: 10px;
     }
 
     /* PHOTO DE PROFIL */
@@ -81,31 +87,16 @@
     .btn:hover { transform: translateY(-2px); }
 
     .btn.primary { background: var(--accent); color: #0f172a; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3); }
-    
-    /* NOUVEAU : LE BOUTON EAU SÛRE */
-    .btn.eau { 
-      background: var(--blue); color: #fff; font-size: 1.1rem; 
-      box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4); 
-      margin-bottom: 1.5rem;
-    }
-
+    .btn.webtoon { background: #e11d48; color: white; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(225, 29, 72, 0.3); }
+    .btn.eau { background: var(--blue); color: #fff; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4); margin-bottom: 1.5rem; }
     .btn.formation { background: var(--green); color: #fff; font-size: 1.1rem; }
     .btn.game { background: var(--purple); color: white; font-size: 1.1rem; margin-bottom: 1.5rem; }
 
-    /* RÉSEAUX SOCIAUX (Discrets) */
     .links { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
     .btn.small { padding: 0.7rem; font-size: 0.9rem; margin-bottom: 0; background: rgba(255,255,255,0.05); }
 
-    /* NOUVEAU : CONTACT DISCRET (Au lieu du gros bouton WhatsApp) */
-    .contact-footer {
-      margin-top: auto; padding-top: 1.5rem;
-      border-top: 1px solid rgba(255,255,255,0.05);
-    }
-    .contact-link {
-      color: var(--muted); text-decoration: none; font-size: 0.85rem;
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      transition: color 0.2s;
-    }
+    .contact-footer { margin-top: auto; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05); }
+    .contact-link { color: var(--muted); text-decoration: none; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.2s; }
     .contact-link:hover { color: var(--green); }
     footer small { display: block; color: var(--muted); font-size: 0.7rem; margin-top: 0.8rem; }
   </style>
@@ -129,7 +120,8 @@
     </div>
 
     <div class="avatar-container">
-      <img src="assets/avatare.jpg" alt="Photo de Auré" class="avatar" />
+      <!-- Photo en couleur d'Auré -->
+      <img src="assets/javel4.jpg" alt="Photo de Auré" class="avatar" />
     </div>
     
     <h1>Auré</h1>
@@ -143,17 +135,14 @@
       <span class="tag">Vulgarisation</span>
     </div>
 
-    <!-- BOUTONS PRINCIPAUX -->
-
     <a class="btn primary" href="https://lelabodaure.substack.com/p/pourquoi-il-ne-faut-jamais-melanger" target="_blank" rel="noopener">
       📖 Lire mes articles
     </a>
-   <!-- NOUVEAU BOUTON WEBTOON -->
-    <a class="btn webtoon" href="webtoon_javel.html" style="background: #e11d48; color: white; font-size: 1.1rem; box-shadow: 0 4px 15px rgba(225, 29, 72, 0.3); margin-bottom: 0.8rem;">
+
+    <a class="btn webtoon" href="webtoon_javel.html">
       🎬 Lire le Webtoon : Le Mélange Mortel
     </a>
 
-    <!-- LE BOUTON VERS L'APPLI EAU SÛRE -->
     <a class="btn eau" href="eau_sure.html">
       💧 Tester la qualité de mon eau
     </a>
@@ -172,7 +161,6 @@
       <a class="btn small" href="https://facebook.com/lelabodaure" target="_blank" rel="noopener">Facebook</a>
     </div>
 
-    <!-- CONTACT DISCRET -->
     <div class="contact-footer">
       <a class="contact-link" href="https://wa.me/2250705900173?text=Bonjour%20Auré,%20je%20souhaite%20en%20savoir%20plus%20sur%20Le%20Labo%20d'Auré." target="_blank" rel="noopener">
         💬 Me contacter sur WhatsApp
@@ -193,6 +181,10 @@
       slides[currentSlide].classList.add('active');
     }
     setInterval(nextSlide, 3500);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
   </script>
 </body>
 </html>
