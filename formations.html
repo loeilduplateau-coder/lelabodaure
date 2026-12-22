@@ -8,8 +8,8 @@
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8;
-      --primary: #0ea5e9; /* Bleu Science */
-      --accent: #f97316; /* Orange */
+      --primary: #0ea5e9;
+      --accent: #f97316;
       --green: #10b981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,7 +23,6 @@
     .header-section h1 { font-size: 2rem; margin-bottom: 0.5rem; color: #fff; }
     .header-section p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
 
-    /* Pourquoi nous */
     .why-us {
       background: rgba(14, 165, 233, 0.1);
       border: 1px solid rgba(14, 165, 233, 0.3);
@@ -34,13 +33,20 @@
     .why-us li { font-size: 0.9rem; margin-bottom: 0.8rem; display: flex; gap: 0.5rem; align-items: flex-start; color: #cbd5e1; }
     .why-us li::before { content: "✓"; color: var(--primary); font-weight: bold; }
 
-    /* Cartes de formation */
     .course-card {
       background-color: var(--card); border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem;
+      border-radius: 16px; overflow: hidden; margin-bottom: 1.5rem;
       box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: transform 0.2s;
+      display: flex; flex-direction: column;
     }
     .course-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.15); }
+
+    .course-img {
+      width: 100%; height: 160px; object-fit: cover; display: block;
+      filter: brightness(0.95);
+    }
+
+    .course-content { padding: 1.5rem; }
 
     .course-tags { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
     .tag { background: rgba(255, 255, 255, 0.1); color: var(--text); font-size: 0.7rem; padding: 0.3rem 0.6rem; border-radius: 20px; font-weight: 600; text-transform: uppercase; }
@@ -63,7 +69,6 @@
     }
     .btn-enroll:hover { background-color: #0284c7; }
 
-    /* Section Contact */
     .contact-section {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
@@ -99,53 +104,58 @@
       </ul>
     </div>
 
-    <!-- Formation 1 -->
     <div class="course-card">
-      <div class="course-tags">
-        <span class="tag">Santé & Eau</span>
-        <span class="tag">Débutant</span>
-        <span class="tag new">Populaire</span>
+      <img src="https://images.unsplash.com/photo-1532187643603-ba119ca4109e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chimie de l'eau" class="course-img">
+      <div class="course-content">
+        <div class="course-tags">
+          <span class="tag">Santé & Eau</span>
+          <span class="tag">Débutant</span>
+          <span class="tag new">Populaire</span>
+        </div>
+        <h2 class="course-title">Chimie de l'eau & Potabilité</h2>
+        <p class="course-desc">Apprenez à tester la qualité de votre eau, à comprendre le rôle du chlore, à filtrer et à prévenir les maladies hydriques.</p>
+        <div class="course-info">
+          <span>⏱️ 2 heures</span>
+          <span>💻 En ligne</span>
+        </div>
+        <a href="https://wa.me/2250705900173?text=Bonjour%20Auré,%20je%20suis%20intéressé(e)%20par%20la%20formation%20:Chimie%20de%20l'eau%20et%20Potabilit%C3%A9." target="_blank" class="btn-enroll">Choisir cette formation</a>
       </div>
-      <h2 class="course-title">Chimie de l'eau & Potabilité</h2>
-      <p class="course-desc">Apprenez à tester la qualité de votre eau, à comprendre le rôle du chlore, à filtrer et à prévenir les maladies hydriques.</p>
-      <div class="course-info">
-        <span>⏱️ 2 heures</span>
-        <span>💻 En ligne</span>
-      </div>
-      <a href="https://wa.me/2250705900173?text=Bonjour%20Auré,%20je%20suis%20intéressé(e)%20par%20la%20formation%20:Chimie%20de%20l'eau%20et%20Potabilit%C3%A9." target="_blank" class="btn-enroll">Choisir cette formation</a>
     </div>
 
-    <!-- Formation 2 -->
     <div class="course-card">
-      <div class="course-tags">
-        <span class="tag">Business</span>
-        <span class="tag">Pratique</span>
+      <img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Savons naturels" class="course-img">
+      <div class="course-content">
+        <div class="course-tags">
+          <span class="tag">Business</span>
+          <span class="tag">Pratique</span>
+        </div>
+        <h2 class="course-title">Fabriquer ses produits d'entretien naturels</h2>
+        <p class="course-desc">Savon liquide, détergent, désinfectant : maîtrisez les réactions chimiques simples pour créer vos propres produits maison et économiser.</p>
+        <div class="course-info">
+          <span>⏱️ 3 heures</span>
+          <span>💻 En ligne / Présentiel</span>
+        </div>
+        <a href="https://wa.me/2250705900173?text=Bonjour%20Auré,%20je%20suis%20intéressé(e)%20par%20la%20formation%20:Fabriquer%20ses%20produits%20d'entretien%20naturels." target="_blank" class="btn-enroll">Choisir cette formation</a>
       </div>
-      <h2 class="course-title">Fabriquer ses produits d'entretien naturels</h2>
-      <p class="course-desc">Savon liquide, détergent, désinfectant : maîtrisez les réactions chimiques simples pour créer vos propres produits maison et économiser.</p>
-      <div class="course-info">
-        <span>⏱️ 3 heures</span>
-        <span>💻 En ligne / Présentiel</span>
-      </div>
-      <a href="https://wa.me/2250705900173?text=Bonjour%20Auré,%20je%20suis%20intéressé(e)%20par%20la%20formation%20:Fabriquer%20ses%20produits%20d'entretien%20naturels." target="_blank" class="btn-enroll">Choisir cette formation</a>
     </div>
 
-    <!-- Formation 3 -->
     <div class="course-card">
-      <div class="course-tags">
-        <span class="tag">Éducation</span>
-        <span class="tag">Jeunes</span>
+      <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Initiation physique-chimie" class="course-img">
+      <div class="course-content">
+        <div class="course-tags">
+          <span class="tag">Éducation</span>
+          <span class="tag">Jeunes</span>
+        </div>
+        <h2 class="course-title">Initiation à la physique-chimie au quotidien</h2>
+        <p class="course-desc">Pour les élèves, les enseignants ou les curieux : comprenez les phénomènes de tous les jours (pourquoi le pain lève, comment fonctionne un panneau solaire...).</p>
+        <div class="course-info">
+          <span>⏱️ 1h30</span>
+          <span>💻 En ligne</span>
+        </div>
+        <a href="https://wa.me/2250705900173?text=Bonjour%20Auré,%20je%20suis%20intéressé(e)%20par%20la%20formation%20:Initiation%20à%20la%20physique-chimie%20au%20quotidien." target="_blank" class="btn-enroll">Choisir cette formation</a>
       </div>
-      <h2 class="course-title">Initiation à la physique-chimie au quotidien</h2>
-      <p class="course-desc">Pour les élèves, les enseignants ou les curieux : comprenez les phénomènes de tous les jours (pourquoi le pain lève, comment fonctionne un panneau solaire...).</p>
-      <div class="course-info">
-        <span>⏱️ 1h30</span>
-        <span>💻 En ligne</span>
-      </div>
-      <a href="https://wa.me/2250705900173?text=Bonjour%20Auré,%20je%20suis%20intéressé(e)%20par%20la%20formation%20:Initiation%20à%20la%20physique-chimie%20au%20quotidien." target="_blank" class="btn-enroll">Choisir cette formation</a>
     </div>
 
-    <!-- Contact -->
     <div class="contact-section">
       <h3>Un besoin spécifique ?</h3>
       <p>Vous êtes une école, une ONG ou une entreprise et vous souhaitez une formation sur-mesure ?</p>
