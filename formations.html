@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formations - Le Labo d'Auré</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8;
+      --primary: #0ea5e9; /* Bleu Science */
+      --accent: #f97316; /* Orange */
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--bg); color: var(--text); font-family: 'Nunito', sans-serif; padding-bottom: 3rem; }
+    .container { max-width: 600px; margin: 0 auto; padding: 1.5rem; }
+    
+    .back-link { color: var(--muted); text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: 1.5rem; font-weight: 700; }
+    .back-link:hover { color: var(--primary); }
+
+    .header-section { text-align: center; margin-bottom: 2rem; }
+    .header-section h1 { font-size: 2rem; margin-bottom: 0.5rem; color: #fff; }
+    .header-section p { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+
+    /* Pourquoi nous */
+    .why-us {
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem;
+    }
+    .why-us h3 { color: var(--primary); font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .why-us ul { list-style: none; }
+    .why-us li { font-size: 0.9rem; margin-bottom: 0.8rem; display: flex; gap: 0.5rem; align-items: flex-start; color: #cbd5e1; }
+    .why-us li::before { content: "✓"; color: var(--primary); font-weight: bold; }
+
+    /* Cartes de formation */
+    .course-card {
+      background-color: var(--card); border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: transform 0.2s;
+    }
+    .course-card:hover { transform: translateY(-3px); border-color: rgba(255,255,255,0.15); }
+
+    .course-tags { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .tag { background: rgba(255, 255, 255, 0.1); color: var(--text); font-size: 0.7rem; padding: 0.3rem 0.6rem; border-radius: 20px; font-weight: 600; text-transform: uppercase; }
+    .tag.new { background-color: var(--accent); color: #0f172a; }
+
+    .course-title { font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
+    .course-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.5; margin-bottom: 1.2rem; }
+    
+    .course-info {
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem; margin-bottom: 1rem;
+      font-size: 0.85rem; color: #cbd5e1;
+    }
+    .course-info span { display: flex; align-items: center; gap: 0.3rem; }
+
+    .btn-enroll {
+      display: block; width: 100%; text-align: center;
+      background-color: var(--primary); color: #0f172a; text-decoration: none;
+      font-weight: 800; padding: 0.9rem; border-radius: 10px; transition: background 0.2s;
+    }
+    .btn-enroll:hover { background-color: #0284c7; }
+
+    /* Section Contact */
+    .contact-section {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
+      padding: 2rem 1.5rem; text-align: center; margin-top: 2rem;
+    }
+    .contact-section h3 { color: #fff; font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .contact-section p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .btn-contact {
+      display: inline-block; background-color: var(--accent); color: #0f172a;
+      text-decoration: none; font-weight: 800; padding: 0.8rem 1.5rem;
+      border-radius: 10px; transition: transform 0.2s;
+    }
+    .btn-contact:hover { transform: scale(1.05); }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a href="index.html" class="back-link">← Retour au site</a>
+    
+    <div class="header-section">
+      <h1>Nos Formations</h1>
+      <p>La science n'est pas réservée aux laboratoires. Apprenez à l'utiliser au quotidien, avec Le Labo d'Auré.</p>
+    </div>
+
+    <div class="why-us">
+      <h3>💡 Pourquoi se former avec Auré ?</h3>
+      <ul>
+        <li>Des formations pratiques, basées sur des cas réels du quotidien ivoirien.</li>
+        <li>Une approche simple, sans jargon compliqué.</li>
+        <li>Un accompagnement post-formation via WhatsApp.</li>
+        <li>Attestation de participation à la fin de chaque module.</li>
+      </ul>
+    </div>
+
+    <!-- Formation 1 -->
+    <div class="course-card">
+      <div class="course-tags">
+        <span class="tag">Santé & Eau</span>
+        <span class="tag">Débutant</span>
+        <span class="tag new">Populaire</span>
+      </div>
+      <h2 class="course-title">Chimie de l'eau & Potabilité</h2>
+      <p class="course-desc">Apprenez à tester la qualité de votre eau, à comprendre le rôle du chlore, à filtrer et à prévenir les maladies hydriques.</p>
+      <div class="course-info">
+        <span>⏱️ 2 heures</span>
+        <span>💻 En ligne</span>
+      </div>
+      <a href="https://wa.me/2250705900173?text=Bonjour%20Auré,%20je%20suis%20intéressé(e)%20par%20la%20formation%20:Chimie%20de%20l'eau%20et%20Potabilit%C3%A9." target="_blank" class="btn-enroll">Choisir cette formation</a>
+    </div>
+
+    <!-- Formation 2 -->
+    <div class="course-card">
+      <div class="course-tags">
+        <span class="tag">Business</span>
+        <span class="tag">Pratique</span>
+      </div>
+      <h2 class="course-title">Fabriquer ses produits d'entretien naturels</h2>
+      <p class="course-desc">Savon liquide, détergent, désinfectant : maîtrisez les réactions chimiques simples pour créer vos propres produits maison et économiser.</p>
+      <div class="course-info">
+        <span>⏱️ 3 heures</span>
+        <span>💻 En ligne / Présentiel</span>
+      </div>
+      <a href="https://wa.me/2250705900173?text=Bonjour%20Auré,%20je%20suis%20intéressé(e)%20par%20la%20formation%20:Fabriquer%20ses%20produits%20d'entretien%20naturels." target="_blank" class="btn-enroll">Choisir cette formation</a>
+    </div>
+
+    <!-- Formation 3 -->
+    <div class="course-card">
+      <div class="course-tags">
+        <span class="tag">Éducation</span>
+        <span class="tag">Jeunes</span>
+      </div>
+      <h2 class="course-title">Initiation à la physique-chimie au quotidien</h2>
+      <p class="course-desc">Pour les élèves, les enseignants ou les curieux : comprenez les phénomènes de tous les jours (pourquoi le pain lève, comment fonctionne un panneau solaire...).</p>
+      <div class="course-info">
+        <span>⏱️ 1h30</span>
+        <span>💻 En ligne</span>
+      </div>
+      <a href="https://wa.me/2250705900173?text=Bonjour%20Auré,%20je%20suis%20intéressé(e)%20par%20la%20formation%20:Initiation%20à%20la%20physique-chimie%20au%20quotidien." target="_blank" class="btn-enroll">Choisir cette formation</a>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-section">
+      <h3>Un besoin spécifique ?</h3>
+      <p>Vous êtes une école, une ONG ou une entreprise et vous souhaitez une formation sur-mesure ?</p>
+      <a href="https://wa.me/2250705900173?text=Bonjour%20Auré,%20je%20souhaite%20discuter%20d'une%20formation%20sur-mesure%20pour%20ma%20structure." target="_blank" class="btn-contact">Demander un devis</a>
+    </div>
+
+  </div>
+
+</body>
+</html>
