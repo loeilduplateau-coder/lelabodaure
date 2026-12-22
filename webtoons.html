@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nos Webtoons - Le Labo d'Auré</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8;
+      --primary: #0ea5e9; --accent: #f97316;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--bg); color: var(--text); font-family: 'Nunito', sans-serif; padding: 2rem 1.5rem; display: flex; justify-content: center; }
+    .container { width: 100%; max-width: 600px; }
+    
+    .back-link { color: var(--muted); text-decoration: none; font-size: 0.9rem; display: inline-block; margin-bottom: 2rem; font-weight: 700; }
+    .back-link:hover { color: var(--primary); }
+
+    .header { text-align: center; margin-bottom: 2.5rem; }
+    .header h1 { font-size: 2rem; color: #fff; margin-bottom: 0.5rem; }
+    .header p { color: var(--muted); font-size: 1rem; line-height: 1.5; }
+
+    .episode-grid { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .episode-card {
+      background-color: var(--card); border-radius: 20px; overflow: hidden;
+      text-decoration: none; color: var(--text);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .episode-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+
+    .episode-cover {
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .episode-cover::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 50%;
+      background: linear-gradient(to top, var(--card), transparent);
+    }
+
+    .episode-info { padding: 1.5rem; position: relative; z-index: 2; }
+    .episode-number { color: var(--accent); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.3rem; display: block; }
+    .episode-title { font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; }
+    .episode-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+    
+    .btn-read {
+      display: inline-block; background-color: var(--primary); color: #0f172a;
+      padding: 0.6rem 1.2rem; border-radius: 8px; font-weight: 800; font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <a href="index.html" class="back-link">← Retour au site</a>
+    
+    <div class="header">
+      <h1>🎬 Nos Webtoons</h1>
+      <p>Des histoires courtes et illustrées pour comprendre la science du quotidien.</p>
+    </div>
+
+    <div class="episode-grid">
+      
+      <!-- ÉPISODE 1 -->
+      <a href="webtoon_javel.html" class="episode-card">
+        <div class="episode-cover" style="background-image: url('assets/javel2.jpeg');"></div>
+        <div class="episode-info">
+          <span class="episode-number">Épisode 1</span>
+          <h2 class="episode-title">Le Mélange Mortel</h2>
+          <p class="episode-desc">Awa mélange de l'eau de javel et du vinaigre. Ce qui devait être un nettoyage devient une réaction chimique dangereuse...</p>
+          <span class="btn-read">Lire l'épisode ➔</span>
+        </div>
+      </a>
+
+      <!-- ÉPISODE 2 -->
+      <a href="webtoon_eau.html" class="episode-card">
+        <div class="episode-cover" style="background-image: url('assets/javel4.jpg');"></div>
+        <div class="episode-info">
+          <span class="episode-number">Épisode 2</span>
+          <h2 class="episode-title">L'Eau Mystérieuse</h2>
+          <p class="episode-desc">Awa doute de la qualité de son eau. Le test du savon, l'odeur suspecte... Auré lui explique comment la rendre potable.</p>
+          <span class="btn-read">Lire l'épisode ➔</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+</body>
+</html>
