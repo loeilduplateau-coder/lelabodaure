@@ -73,14 +73,14 @@
     @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(249, 115, 22, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); } }
 
     /* Positions (À ajuster selon les images) */
-    .ph-spot-1 { top: 50%; left: 40%; } /* L'écran du pH-mètre */
-    .ph-spot-2 { top: 70%; left: 20%; } /* La sonde */
-    .micro-spot-1 { top: 30%; left: 50%; } /* L'oculaire */
-    .micro-spot-2 { top: 60%; left: 50%; } /* L'objectif */
-    .multi-spot-1 { top: 30%; left: 50%; } /* L'écran */
-    .multi-spot-2 { top: 70%; left: 30%; } /* Les câbles */
-    .balance-spot-1 { top: 50%; left: 50%; } /* Le plateau */
-    .balance-spot-2 { top: 70%; left: 40%; } /* L'écran */
+    .ph-spot-1 { top: 55%; left: 35%; } /* L'écran du pH-mètre */
+    .ph-spot-2 { top: 30%; left: 80%; } /* La sonde */
+    .micro-spot-1 { top: 20%; left: 25%; } /* L'oculaire */
+    .micro-spot-2 { top: 45%; left: 45%; } /* L'objectif */
+    .multi-spot-1 { top: 25%; left: 45%; } /* L'écran */
+    .multi-spot-2 { top: 60%; left: 15%; } /* Les câbles */
+    .balance-spot-1 { top: 40%; left: 50%; } /* Le plateau */
+    .balance-spot-2 { top: 75%; left: 35%; } /* L'écran */
 
     /* EXPLICATIONS */
     .explanation-box { background-color: rgba(14, 165, 233, 0.1); border: 1px solid var(--primary); border-radius: 16px; padding: 1.5rem; margin-bottom: 1rem; display: none; animation: fadeIn 0.3s; }
@@ -120,25 +120,25 @@
 
     <!-- APPAREILS -->
     <div id="phmetre" class="device-view active">
-      <img src="https://images.unsplash.com/photo-1532187643603-ba119ca4109e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="pH-mètre">
+      <img src="assets/phmetre.jpeg" alt="pH-mètre">
       <div class="hotspot ph-spot-1" onclick="showInfo('ph-ecran')">1</div>
       <div class="hotspot ph-spot-2" onclick="showInfo('ph-sonde')">2</div>
     </div>
 
     <div id="microscope" class="device-view">
-      <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Microscope">
+      <img src="assets/microscope.jpeg" alt="Microscope">
       <div class="hotspot micro-spot-1" onclick="showInfo('micro-oculaire')">1</div>
       <div class="hotspot micro-spot-2" onclick="showInfo('micro-objectif')">2</div>
     </div>
 
     <div id="multimetre" class="device-view">
-      <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Multimètre">
+      <img src="assets/multimetre.jpeg" alt="Multimètre">
       <div class="hotspot multi-spot-1" onclick="showInfo('multi-ecran')">1</div>
       <div class="hotspot multi-spot-2" onclick="showInfo('multi-cables')">2</div>
     </div>
 
     <div id="balance" class="device-view">
-      <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Balance">
+      <img src="assets/balance.jpeg" alt="Balance">
       <div class="hotspot balance-spot-1" onclick="showInfo('balance-plateau')">1</div>
       <div class="hotspot balance-spot-2" onclick="showInfo('balance-ecran')">2</div>
     </div>
