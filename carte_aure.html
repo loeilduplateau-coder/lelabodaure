@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carte de visite - Le Labo d'Auré</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    body { 
+      background-color: #525659; font-family: 'Nunito', system-ui, sans-serif; 
+      display: flex; flex-direction: column; align-items: center; 
+      padding: 2rem; margin: 0; gap: 2rem; 
+    }
+    
+    .card {
+      width: 85mm; height: 55mm; border-radius: 3mm; overflow: hidden; position: relative;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5); box-sizing: border-box;
+    }
+
+    /* --- RECTO MODERNE --- */
+    .recto {
+      background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #0c4a6e 100%);
+      color: white; padding: 8mm; display: flex; flex-direction: column; justify-content: center;
+      position: relative; z-index: 1;
+    }
+    
+    /* Effet de cercles lumineux en arrière-plan */
+    .recto::before {
+      content: ""; position: absolute; top: -15mm; right: -10mm; width: 50mm; height: 50mm;
+      background: radial-gradient(circle, rgba(14,165,233,0.3) 0%, transparent 70%);
+      border-radius: 50%; z-index: -1;
+    }
+    .recto::after {
+      content: ""; position: absolute; bottom: -25mm; left: -15mm; width: 60mm; height: 60mm;
+      background: radial-gradient(circle, rgba(14,165,233,0.15) 0%, transparent 70%);
+      border-radius: 50%; z-index: -1;
+    }
+
+    /* Ligne d'accent en haut */
+    .accent-line {
+      position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+      background: linear-gradient(to right, #0ea5e9, #38bdf8, #0ea5e9);
+      z-index: 2;
+    }
+    
+    .name { font-size: 22pt; font-weight: 900; color: #ffffff; margin: 0 0 1mm 0; line-height: 1; letter-spacing: -0.5px; z-index: 2; }
+    .title { font-size: 9pt; color: #38bdf8; font-weight: 800; margin: 0 0 4mm 0; text-transform: uppercase; letter-spacing: 1.5px; z-index: 2; }
+    .bio { font-size: 8pt; color: #cbd5e1; line-height: 1.5; margin: 0; padding-right: 5mm; z-index: 2; }
+    .bio strong { color: #fff; font-weight: 800; }
+
+    /* --- VERSO MODERNE --- */
+    .verso {
+      background-color: #ffffff; color: #1e293b; padding: 6mm;
+      display: flex; justify-content: space-between; align-items: center;
+      position: relative;
+    }
+    .verso::before {
+      content: ""; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+      background: linear-gradient(to bottom, #0ea5e9, #38bdf8);
+    }
+
+    .verso-left { display: flex; flex-direction: column; height: 100%; justify-content: space-between; max-width: 55mm; padding-left: 2mm; }
+    
+    .logo-text { font-size: 15pt; font-weight: 900; color: #0f172a; margin: 0; line-height: 1; letter-spacing: -0.5px; }
+    .logo-text span { color: #0ea5e9; }
+    .slogan { font-size: 7pt; color: #64748b; margin-top: 1mm; font-weight: 700; margin-bottom: 3mm; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1.8mm; font-size: 7pt; font-weight: 600; color: #334155; }
+    .contact-row { display: flex; align-items: center; gap: 1.5mm; }
+    .icon { 
+      width: 4.5mm; height: 4.5mm; background-color: #0ea5e9; border-radius: 50%; 
+      display: flex; align-items: center; justify-content: center; 
+      color: white; font-size: 5.5pt; font-weight: bold; 
+    }
+    .footer-verso { font-size: 6pt; color: #94a3b8; font-weight: 600; }
+
+    /* QR CODE */
+    .verso-right { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1mm; }
+    .qr-code { width: 24mm; height: 24mm; border-radius: 2mm; border: 1px solid #e2e8f0; padding: 1.5mm; background: #fff; }
+    .qr-text { font-size: 5.5pt; color: #64748b; text-align: center; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    @media print {
+      body { background-color: transparent; padding: 0; display: block; }
+      .card { box-shadow: none; border-radius: 0; page-break-inside: avoid; }
+      .recto { margin: 10mm; }
+      .verso { margin: 10mm; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- RECTO -->
+  <div class="card recto">
+    <div class="accent-line"></div>
+    <h1 class="name">Auré</h1>
+    <div class="title">Étudiante en Physique-Chimie</div>
+    <p class="bio">
+      Fondatrice du <strong>Labo d'Auré</strong>.<br>
+      Je mets la science au quartier : décryptage du quotidien et solutions pratiques en Côte d'Ivoire.
+    </p>
+  </div>
+
+  <!-- VERSO -->
+  <div class="card verso">
+    <div class="verso-left">
+      <div>
+        <h2 class="logo-text">Le Labo <span>d'Auré</span></h2>
+        <div class="slogan">La science au quartier.</div>
+      </div>
+      <div class="contact-info">
+        <div class="contact-row"><div class="icon">W</div><span>+225 07 05 90 01 73</span></div>
+        <div class="contact-row"><div class="icon">@</div><span>lelabodaure.substack.com</span></div>
+        <div class="contact-row"><div class="icon">G</div><span>bit.ly/lelabodaure</span></div>
+      </div>
+      <div class="footer-verso">Abidjan, Côte d'Ivoire</div>
+    </div>
+    <div class="verso-right">
+      <!-- QR Code vers le lien Bitly (plus court et propre) -->
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://bit.ly/lelabodaure&color=0f172a" alt="QR Code" class="qr-code" />
+      <div class="qr-text">Scanner pour<br>découvrir</div>
+    </div>
+  </div>
+
+</body>
+</html>
